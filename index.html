@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Creative Space Final</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:#fff;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:15px;
+background:rgba(0,0,0,0.5);
+}
+
+.triangle{cursor:pointer;font-size:22px}
+
+.menu{
+position:absolute;
+top:60px;
+left:20px;
+background:#1e293b;
+border-radius:10px;
+display:none;
+}
+
+.menu button{
+display:block;
+width:200px;
+padding:12px;
+background:none;
+color:#fff;
+border:none;
+cursor:pointer;
+text-align:left;
+}
+
+/* LOGIN KIRI-KANAN */
+.auth-wrapper{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+gap:100px;
+}
+
+.auth-box{
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:20px;
+width:350px;
+}
+
+.hero-box{
+width:500px;
+}
+
+.hero-box h1{
+font-size:45px;
+background:linear-gradient(45deg,#22c55e,#4ade80);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero-box p{
+color:#ccc;
+font-size:18px;
+}
+
+/* INPUT */
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:8px;
+border:none;
+}
+
+/* BUTTON */
+button{
+padding:10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.submit{background:#22c55e;width:100%;}
+.delete{background:red;color:#fff;width:100%;margin-top:5px}
+
+/* PAGE */
+.page{display:none;padding:20px;}
+.active{display:block}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.05);
+padding:15px;
+margin-top:15px;
+border-radius:12px;
+}
+
+/* GALERI */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+gap:10px;
+}
+
+.gallery img{
+width:100%;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+.modal-box{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+width:350px;
+}
+
+#imgView{
+max-width:90%;
+max-height:90%;
+}
+
+/* RESPONSIVE HP */
+@media (max-width:768px){
+
+/* LOGIN JADI ATAS BAWAH */
+.auth-wrapper{
+flex-direction:column;
+gap:30px;
+height:auto;
+padding:20px;
+}
+
+/* HERO JADI FULL */
+.hero-box{
+width:100%;
+text-align:center;
+}
+
+/* FORM FULL */
+.auth-box{
+width:100%;
+}
+
+/* DASHBOARD */
+.card{
+font-size:14px;
+}
+
+/* GALERI LEBIH KECIL */
+.gallery{
+grid-template-columns:repeat(auto-fill,minmax(90px,1fr));
+}
+
+/* MENU */
+.menu{
+width:90%;
+left:5%;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<span id="menuBtn" class="triangle" onclick="toggleMenu()" style="display:none;">▶</span>
+
+<div>
+<button onclick="showPage('login')" id="btnLogin">Login</button>
+<button onclick="logout()" id="btnLogout" style="display:none;">Logout</button>
+</div>
+
+<div id="menu" class="menu">
+<button onclick="openForm('data')">Data Diri</button>
+<button onclick="openForm('karya')">Karya</button>
+<button onclick="openForm('pengalaman')">Pengalaman</button>
+<button onclick="openForm('catatan')">Catatan</button>
+<button onclick="openForm('cerita')">Cerita</button>
+</div>
+</nav>
+
+<!-- LOGIN -->
+<div id="login" class="page active">
+<div class="auth-wrapper">
+
+<!-- KIRI -->
+<div class="auth-box">
+<h2>🔐 Login</h2>
+<input id="loginUser" placeholder="Username">
+<input id="loginPass" type="password" placeholder="Password">
+<button class="submit" onclick="login()">Masuk</button>
+
+<hr style="margin:20px 0;">
+
+<h2>📝 Register</h2>
+<input id="regUser" placeholder="Username baru">
+<input id="regPass" type="password" placeholder="Password baru">
+<button class="submit" onclick="register()">Daftar</button>
+</div>
+
+<!-- KANAN -->
+<div class="hero-box">
+<h1>✨ Creative Space ✨</h1>
+<p>
+Selamat datang di tempat kamu bisa menyimpan semua karya dan cerita hidupmu.
+</p>
+<p>
+🎨 Upload karya tanpa batas<br>
+📝 Simpan cerita harian<br>
+🚀 Kembangkan kreativitasmu
+</p>
+</div>
+
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page">
+
+<div class="card">
+<h3>🔍 Cari User</h3>
+<input id="searchUser">
+<button onclick="cariUser()">Cari</button>
+<p id="hasilCari"></p>
+</div>
+
+<div class="card">
+<h3>
+👤 Profil: <span id="namaUser"></span><br>
+<button id="btnBack" onclick="kembaliAkun()" style="display:none;">⬅ Kembali ke akun saya</button>
+</h3>
+</div>
+
+<div class="card"><h3>Data Diri</h3><p id="vData"></p></div>
+<div class="card"><h3>Pengalaman</h3><p id="vPengalaman"></p></div>
+<div class="card"><h3>Catatan</h3><p id="vCatatan"></p></div>
+<div class="card"><h3>Cerita</h3><p id="vCerita"></p></div>
+
+<div class="card"><h3>Poster</h3><div id="gallery_poster" class="gallery"></div></div>
+<div class="card"><h3>Vektor</h3><div id="gallery_vektor" class="gallery"></div></div>
+<div class="card"><h3>Logo</h3><div id="gallery_logo" class="gallery"></div></div>
+<div class="card"><h3>Promosi</h3><div id="gallery_promosi" class="gallery"></div></div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<div class="modal-box" id="modalContent"></div>
+</div>
+
+<div id="view" class="modal" onclick="this.style.display='none'">
+<img id="imgView">
+</div>
+
+<div id="logoutModal" class="modal">
+<div class="modal-box">
+<h3>Yakin keluar?</h3>
+<button class="submit" onclick="confirmLogout()">Iya</button>
+<button class="delete" onclick="cancelLogout()">Tidak</button>
+</div>
+</div>
+
+<script>
+let db;
+let currentUser="";
+let myAccount="";
+
+/* DB */
+let req=indexedDB.open("creativeDB",1);
+req.onupgradeneeded=e=>{
+db=e.target.result;
+db.createObjectStore("images",{autoIncrement:true});
+};
+req.onsuccess=e=>{
+db=e.target.result;
+};
+
+/* PAGE */
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* REGISTER */
+function register(){
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+users.push({username:regUser.value,password:regPass.value});
+localStorage.setItem("users",JSON.stringify(users));
+alert("Berhasil daftar!");
+}
+
+/* LOGIN */
+function login(){
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+let user=users.find(u=>u.username===loginUser.value && u.password===loginPass.value);
+
+if(user){
+currentUser=user.username;
+myAccount=user.username;
+
+showPage('dashboard');
+btnLogin.style.display="none";
+btnLogout.style.display="inline";
+menuBtn.style.display="inline";
+
+loadAll();
+}else alert("Login gagal!");
+}
+
+/* SEARCH */
+function cariUser(){
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+let nama=searchUser.value;
+
+let found=users.find(u=>u.username===nama);
+
+if(found){
+hasilCari.innerHTML=`${nama}<br><button onclick="lihatUser('${nama}')">Lihat</button>`;
+}else hasilCari.innerText="Tidak ditemukan";
+}
+
+function lihatUser(u){
+currentUser=u;
+loadAll();
+}
+
+/* BACK */
+function kembaliAkun(){
+currentUser=myAccount;
+loadAll();
+}
+
+/* LOAD */
+function loadAll(){
+namaUser.innerText=currentUser;
+
+if(currentUser!==myAccount){
+btnBack.style.display="inline";
+}else{
+btnBack.style.display="none";
+}
+
+vData.innerText=localStorage.getItem("data_"+currentUser)||"-";
+vPengalaman.innerText=localStorage.getItem("pengalaman_"+currentUser)||"-";
+vCatatan.innerText=localStorage.getItem("catatan_"+currentUser)||"-";
+vCerita.innerText=localStorage.getItem("cerita_"+currentUser)||"-";
+
+loadGallery();
+}
+
+/* UPLOAD */
+function saveKarya(j){
+let files=file.files;
+
+for(let f of files){
+let r=new FileReader();
+r.onload=e=>{
+let tx=db.transaction("images","readwrite");
+tx.objectStore("images").add({
+user:currentUser,
+type:j,
+img:e.target.result
+});
+};
+r.readAsDataURL(f);
+}
+
+setTimeout(loadGallery,500);
+}
+
+/* GALERI */
+function loadGallery(){
+["poster","vektor","logo","promosi"].forEach(t=>{
+document.getElementById("gallery_"+t).innerHTML="";
+});
+
+let tx=db.transaction("images","readonly");
+tx.objectStore("images").openCursor().onsuccess=e=>{
+let c=e.target.result;
+if(c){
+let d=c.value;
+if(d.user===currentUser){
+let img=document.createElement("img");
+img.src=d.img;
+document.getElementById("gallery_"+d.type).appendChild(img);
+}
+c.continue();
+}
+};
+}
+
+/* MENU */
+function toggleMenu(){
+menu.style.display=(menu.style.display=="block")?"none":"block";
+}
+
+/* LOGOUT */
+function logout(){
+logoutModal.style.display="flex";
+}
+function confirmLogout(){
+currentUser="";
+showPage('login');
+btnLogin.style.display="inline";
+btnLogout.style.display="none";
+menuBtn.style.display="none";
+logoutModal.style.display="none";
+}
+function cancelLogout(){
+logoutModal.style.display="none";
+}
+</script>
+
+</body>
+</html>
